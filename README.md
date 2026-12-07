@@ -52,6 +52,7 @@ The Semiotic Standard is a set of pictographic icons originally designed by Ron 
 
 ```bash
 npm install
+npm run build:font:extended         # Extended font: Cobb originals + Food & Dining (see below)
 node scripts/build-font-direct.js   # Build TTF/WOFF/WOFF2/EOT from svg/mono/extended/
 npm run build:duotone               # Tier 2 duotone fonts
 npm run build:sprite                # Tier 3 SVG sprite sheet
@@ -62,6 +63,33 @@ npm run test:mono                   # Monochrome differentiation QA
 > **Note:** `npm run build:font` (svgtofont wrapper) is superseded by `build-font-direct.js`.
 > svgtofont v4 silently produced empty glyphs on compound paths and crashes on Node v24.
 > The direct pipeline calls `svgicons2svgfont` → `svg2ttf` → `ttf2woff` → `ttf2woff2` directly.
+
+## Extended Font (`semiotic-standard-extended`)
+
+A second font that holds Cobb's originals **and** the Food & Dining set: 51 glyphs.
+The original `semiotic-standard` font is left as it was (Food & Dining only, U+E001–E010).
+
+| Range | Glyphs |
+|-------|--------|
+| U+E000–E01E | Cobb 000–030 (codepoint = U+E000 + Cobb number; 000 is the blank plate) |
+| U+E020–E023 | Cobb 020A–C (direction down/right/left) and 029A (organic storage) |
+| U+E0A0–E0AF | Food & Dining set (moved out of E001–E010, which the spec gives to Cobb 001–030) |
+
+Build: `npm run build:font:extended`. It needs Python with `fonttools` and `skia-pathops`
+(`pip install fonttools skia-pathops`).
+
+1. `scripts/build_base_mono.py` turns the colored louh/semiotic-standard SVGs
+   (`docs/reference/louh-semiotic-standard/`) into one-color glyphs in `svg/mono/base/`,
+   plus `manifest.json` (name → codepoint). Per-icon color rules: see DECISIONS.md.
+2. `scripts/build-font-extended.js` builds `fonts/semiotic-standard-extended.{ttf,woff,woff2,eot,svg,json}`,
+   `css/semiotic-standard-extended.css`, and refreshes the data in `preview/extended.html`.
+
+```html
+<link rel="stylesheet" href="css/semiotic-standard-extended.css">
+<i class="ss-airlock"></i> <i class="ss-coffee"></i> <i class="ss-grain"></i>
+```
+
+Specimen: `preview/extended.html` (serve the repo root over HTTP; `file://` blocks the font).
 
 ## Bitmap-to-SVG Pipeline (Food & Dining category)
 
@@ -96,7 +124,7 @@ Preview pages: `preview/step3_review.html`, `preview/trace_review.html`,
 semiotic-standard-font/
 ├── svg/
 │   ├── mono/          # Monochrome combined glyphs
-│   │   ├── base/      # Original 30 Cobb icons
+│   │   ├── base/      # Original 30 Cobb icons (+000, 020A-C, 029A), from build_base_mono.py
 │   │   └── extended/  # Additional franchise + custom icons
 │   ├── frames/        # Duotone frame layers
 │   ├── symbols/       # Duotone symbol layers

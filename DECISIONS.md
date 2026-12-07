@@ -140,3 +140,30 @@ Symbol subpaths (remainder, from OpenCV trace):
 | 5. Build font | `build-font-direct.js` | `fonts/semiotic-standard.{ttf,woff,woff2,eot,svg}` |
 
 All 16 Food & Dining glyphs shipped to `fonts/`. Unicode map: U+E001–U+E010.
+
+## Extended Font: Cobb Originals Added (Decided Dec 2026)
+
+**A separate font, `semiotic-standard-extended`, carries the 35 Cobb glyphs plus the 16
+Food & Dining glyphs. The original `semiotic-standard` font is unchanged.**
+
+- **Source:** louh/semiotic-standard vector SVGs (CC BY 4.0), already in
+  `docs/reference/louh-semiotic-standard/`. They are clean vectors, so they are converted
+  with boolean path operations (skia-pathops), not traced.
+- **Codepoints follow WEBFONT-SPEC.md:** Cobb NNN → U+E000+NNN, letter variants at
+  U+E020–E023. The Food & Dining set moves to U+E0A0–E0AF in this font only, because the
+  spec gives E001–E01E to the Cobb set and E030–E09F to the Isolation, hexagonal and
+  ArtemisOps sets. CSS class names are unchanged, so markup using `.ss-alcohol` etc. works
+  with either font.
+- **Color → one color:** drop the white backing plate; every other color is ink, unioned.
+  Three icons put one color directly against another and need a rule:
+  - 017 radiation hazard: the black plate only fills the bar and dot cut in the yellow
+    field, so it is dropped; the bar and dot read as cut-outs in a solid field.
+  - 018 high radioactivity: the yellow side triangles touch the black ones; yellow is
+    knocked out, leaving the black hourglass.
+  - 029A organic storage differs from 029 only in color (green vs grey inner square), so
+    its inner square is drawn as an outline (75u). This is an addition, not Cobb's.
+- **Winding:** pathops `simplify(fix_winding=True)` gives outlines and holes in opposite
+  directions, which stays correct under nonzero fill after svgicons2svgfont's Y flip, so
+  no step6-style winding pass is needed for this set.
+- **Aspect:** Cobb glyphs keep the source frame proportions (900×950), so they are a little
+  narrower than the square Food & Dining glyphs.

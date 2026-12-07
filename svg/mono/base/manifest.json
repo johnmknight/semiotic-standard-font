@@ -1,0 +1,177 @@
+{
+  "ss-blank": {
+    "codepoint": 57344,
+    "source": "000.BLANK.svg",
+    "cobb": "000"
+  },
+  "ss-pressurised-area": {
+    "codepoint": 57345,
+    "source": "001.PRESSURISED.AREA.svg",
+    "cobb": "001"
+  },
+  "ss-pressurised-gravity": {
+    "codepoint": 57346,
+    "source": "002.PRESSURISED.WITH.ARTIFICIAL.GRAVITY.svg",
+    "cobb": "002"
+  },
+  "ss-gravity-absent": {
+    "codepoint": 57347,
+    "source": "003.ARTIFICIAL.GRAVITY.ABSENT.svg",
+    "cobb": "003"
+  },
+  "ss-cryogenic-vault": {
+    "codepoint": 57348,
+    "source": "004.CRYOGENIC.VAULT.svg",
+    "cobb": "004"
+  },
+  "ss-airlock": {
+    "codepoint": 57349,
+    "source": "005.AIRLOCK.svg",
+    "cobb": "005"
+  },
+  "ss-bulkhead-door": {
+    "codepoint": 57350,
+    "source": "006.BULKHEAD.DOOR.svg",
+    "cobb": "006"
+  },
+  "ss-non-pressurised-beyond": {
+    "codepoint": 57351,
+    "source": "007.NON-PRESSURISED.AREA.BEYOND.svg",
+    "cobb": "007"
+  },
+  "ss-pressure-suit-locker": {
+    "codepoint": 57352,
+    "source": "008.PRESSURE.SUIT.LOCKER.svg",
+    "cobb": "008"
+  },
+  "ss-photonic-system": {
+    "codepoint": 57353,
+    "source": "009.PHOTONIC.SYSTEM.(FIBRE.OPTICS).svg",
+    "cobb": "009"
+  },
+  "ss-laser": {
+    "codepoint": 57354,
+    "source": "010.LASER.svg",
+    "cobb": "010"
+  },
+  "ss-astronic-system": {
+    "codepoint": 57355,
+    "source": "011.ASTRONIC.SYSTEM.(ELECTRONICS).svg",
+    "cobb": "011"
+  },
+  "ss-hazard-warning": {
+    "codepoint": 57356,
+    "source": "012.HAZARD.WARNING.svg",
+    "cobb": "012"
+  },
+  "ss-gravity-suit-required": {
+    "codepoint": 57357,
+    "source": "013.ARTIFICIAL.GRAVITY.AREA.NON-PRESSURISED.SUIT.REQUIRED.svg",
+    "cobb": "013"
+  },
+  "ss-no-pressure-gravity-suit": {
+    "codepoint": 57358,
+    "source": "014.NO.PRESSURE.GRAVITY.SUIT.REQUIRED.svg",
+    "cobb": "014"
+  },
+  "ss-exhaust": {
+    "codepoint": 57359,
+    "source": "015.EXHAUST.svg",
+    "cobb": "015"
+  },
+  "ss-radiation-shielded": {
+    "codepoint": 57360,
+    "source": "016.AREA.SHIELDED.FROM.RADIATION.svg",
+    "cobb": "016"
+  },
+  "ss-radiation-hazard": {
+    "codepoint": 57361,
+    "source": "017.RADIATION.HAZARD.svg",
+    "cobb": "017"
+  },
+  "ss-high-radioactivity": {
+    "codepoint": 57362,
+    "source": "018.HIGH.RADIOACTIVITY.svg",
+    "cobb": "018"
+  },
+  "ss-refrigeration": {
+    "codepoint": 57363,
+    "source": "019.REFRIGERATION.svg",
+    "cobb": "019"
+  },
+  "ss-direction-up": {
+    "codepoint": 57364,
+    "source": "020.DIRECTION.svg",
+    "cobb": "020"
+  },
+  "ss-life-support": {
+    "codepoint": 57365,
+    "source": "021.LIFE.SUPPORT.SYSTEM.svg",
+    "cobb": "021"
+  },
+  "ss-galley": {
+    "codepoint": 57366,
+    "source": "022.GALLEY.svg",
+    "cobb": "022"
+  },
+  "ss-coffee": {
+    "codepoint": 57367,
+    "source": "023.COFFEE.svg",
+    "cobb": "023"
+  },
+  "ss-bridge": {
+    "codepoint": 57368,
+    "source": "024.BRIDGE.svg",
+    "cobb": "024"
+  },
+  "ss-autodoc": {
+    "codepoint": 57369,
+    "source": "025.AUTODOC.svg",
+    "cobb": "025"
+  },
+  "ss-maintenance": {
+    "codepoint": 57370,
+    "source": "026.MAINTENANCE.svg",
+    "cobb": "026"
+  },
+  "ss-ladderway": {
+    "codepoint": 57371,
+    "source": "027.LADDERWAY.svg",
+    "cobb": "027"
+  },
+  "ss-intercom": {
+    "codepoint": 57372,
+    "source": "028.INTERCOM.svg",
+    "cobb": "028"
+  },
+  "ss-storage-non-organic": {
+    "codepoint": 57373,
+    "source": "029.STORAGE.NON-ORGANIC.svg",
+    "cobb": "029"
+  },
+  "ss-computer-terminal": {
+    "codepoint": 57374,
+    "source": "030.COMPUTER.TERMINAL.svg",
+    "cobb": "030"
+  },
+  "ss-direction-down": {
+    "codepoint": 57376,
+    "source": "020A.DIRECTION.DOWN.svg",
+    "cobb": "020A"
+  },
+  "ss-direction-right": {
+    "codepoint": 57377,
+    "source": "020B.DIRECTION.RIGHT.svg",
+    "cobb": "020B"
+  },
+  "ss-direction-left": {
+    "codepoint": 57378,
+    "source": "020C.DIRECTION.LEFT.svg",
+    "cobb": "020C"
+  },
+  "ss-storage-organic": {
+    "codepoint": 57379,
+    "source": "029A.STORAGE.ORGANIC.(FOODSTUFFS).svg",
+    "cobb": "029A"
+  }
+}

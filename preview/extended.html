@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Semiotic Standard Extended — specimen</title>
+<link rel="stylesheet" href="../css/semiotic-standard-extended.css">
+<style>
+  body { background: #111; color: #ddd; font: 14px/1.4 system-ui, sans-serif; margin: 2rem; }
+  h1 { font-weight: 600; letter-spacing: .05em; }
+  h2 { margin-top: 2.5rem; color: #e8821e; font-weight: 500; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .card { background: #1c1c1c; border: 1px solid #333; border-radius: 6px; padding: 14px 10px; text-align: center; }
+  .card i { font-size: 72px; color: #f2f2f2; display: block; margin-bottom: 10px; }
+  .card .ref { width: 72px; display: block; margin: 0 auto 10px; }
+  .card .ref[hidden] { display: none; }
+  .name { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; }
+  .cp { color: #888; font-family: ui-monospace, monospace; font-size: 11px; }
+  label { color: #aaa; }
+</style>
+</head>
+<body>
+<h1>SEMIOTIC STANDARD EXTENDED</h1>
+<p>fonts/semiotic-standard-extended.* — <span id="count"></span> glyphs.
+  <label><input type="checkbox" id="refs"> show the colored original above each Cobb glyph</label></p>
+<h2>Cobb originals (U+E000–E023)</h2>
+<div class="grid" id="base"></div>
+<h2>Food &amp; Dining (U+E0A0–E0AF)</h2>
+<div class="grid" id="food"></div>
+<script>
+const MAP = {"ss-blank":57344,"ss-pressurised-area":57345,"ss-pressurised-gravity":57346,"ss-gravity-absent":57347,"ss-cryogenic-vault":57348,"ss-airlock":57349,"ss-bulkhead-door":57350,"ss-non-pressurised-beyond":57351,"ss-pressure-suit-locker":57352,"ss-photonic-system":57353,"ss-laser":57354,"ss-astronic-system":57355,"ss-hazard-warning":57356,"ss-gravity-suit-required":57357,"ss-no-pressure-gravity-suit":57358,"ss-exhaust":57359,"ss-radiation-shielded":57360,"ss-radiation-hazard":57361,"ss-high-radioactivity":57362,"ss-refrigeration":57363,"ss-direction-up":57364,"ss-life-support":57365,"ss-galley":57366,"ss-coffee":57367,"ss-bridge":57368,"ss-autodoc":57369,"ss-maintenance":57370,"ss-ladderway":57371,"ss-intercom":57372,"ss-storage-non-organic":57373,"ss-computer-terminal":57374,"ss-direction-down":57376,"ss-direction-right":57377,"ss-direction-left":57378,"ss-storage-organic":57379,"ss-alcohol":57504,"ss-allergen-warning":57505,"ss-beverage-dispenser":57506,"ss-contaminated":57507,"ss-emergency-rations":57508,"ss-food-heating":57509,"ss-fresh-produce":57510,"ss-frozen-goods":57511,"ss-grain":57512,"ss-hydroponic":57513,"ss-organic-waste":57514,"ss-potable-water":57515,"ss-protein":57516,"ss-rations":57517,"ss-utensils":57518,"ss-water-filtration":57519};
+const SOURCES = {"ss-blank":"000.BLANK.svg","ss-pressurised-area":"001.PRESSURISED.AREA.svg","ss-pressurised-gravity":"002.PRESSURISED.WITH.ARTIFICIAL.GRAVITY.svg","ss-gravity-absent":"003.ARTIFICIAL.GRAVITY.ABSENT.svg","ss-cryogenic-vault":"004.CRYOGENIC.VAULT.svg","ss-airlock":"005.AIRLOCK.svg","ss-bulkhead-door":"006.BULKHEAD.DOOR.svg","ss-non-pressurised-beyond":"007.NON-PRESSURISED.AREA.BEYOND.svg","ss-pressure-suit-locker":"008.PRESSURE.SUIT.LOCKER.svg","ss-photonic-system":"009.PHOTONIC.SYSTEM.(FIBRE.OPTICS).svg","ss-laser":"010.LASER.svg","ss-astronic-system":"011.ASTRONIC.SYSTEM.(ELECTRONICS).svg","ss-hazard-warning":"012.HAZARD.WARNING.svg","ss-gravity-suit-required":"013.ARTIFICIAL.GRAVITY.AREA.NON-PRESSURISED.SUIT.REQUIRED.svg","ss-no-pressure-gravity-suit":"014.NO.PRESSURE.GRAVITY.SUIT.REQUIRED.svg","ss-exhaust":"015.EXHAUST.svg","ss-radiation-shielded":"016.AREA.SHIELDED.FROM.RADIATION.svg","ss-radiation-hazard":"017.RADIATION.HAZARD.svg","ss-high-radioactivity":"018.HIGH.RADIOACTIVITY.svg","ss-refrigeration":"019.REFRIGERATION.svg","ss-direction-up":"020.DIRECTION.svg","ss-life-support":"021.LIFE.SUPPORT.SYSTEM.svg","ss-galley":"022.GALLEY.svg","ss-coffee":"023.COFFEE.svg","ss-bridge":"024.BRIDGE.svg","ss-autodoc":"025.AUTODOC.svg","ss-maintenance":"026.MAINTENANCE.svg","ss-ladderway":"027.LADDERWAY.svg","ss-intercom":"028.INTERCOM.svg","ss-storage-non-organic":"029.STORAGE.NON-ORGANIC.svg","ss-computer-terminal":"030.COMPUTER.TERMINAL.svg","ss-direction-down":"020A.DIRECTION.DOWN.svg","ss-direction-right":"020B.DIRECTION.RIGHT.svg","ss-direction-left":"020C.DIRECTION.LEFT.svg","ss-storage-organic":"029A.STORAGE.ORGANIC.(FOODSTUFFS).svg"};
+const cards = [];
+for (const [name, cp] of Object.entries(MAP)) {
+  const el = document.createElement('div');
+  el.className = 'card';
+  const src = SOURCES[name];
+  el.innerHTML =
+    (src ? `<img class="ref" hidden src="../docs/reference/louh-semiotic-standard/${src.replace(/\.svg$/, '.png')}">` : '') +
+    `<i class="${name}"></i><div class="name">.${name}</div><div class="cp">U+${cp.toString(16).toUpperCase()}</div>`;
+  document.getElementById(cp >= 0xE0A0 ? 'food' : 'base').appendChild(el);
+  cards.push(el);
+}
+document.getElementById('count').textContent = cards.length;
+document.getElementById('refs').onchange = e =>
+  document.querySelectorAll('.ref').forEach(img => img.hidden = !e.target.checked);
+</script>
+</body>
+</html>

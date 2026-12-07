@@ -8,6 +8,8 @@
     "build": "npm run clean && npm run build:svg && npm run build:font && npm run build:duotone && npm run build:sprite && npm run build:css && npm run build:preview",
     "build:svg": "svgo -f svg/mono -o svg/mono --config svgo.config.js",
     "build:font": "node scripts/build-font.js",
+    "build:base": "python scripts/build_base_mono.py",
+    "build:font:extended": "python scripts/build_base_mono.py && node scripts/build-font-extended.js",
     "build:duotone": "node scripts/build-duotone.js",
     "build:sprite": "node scripts/build-sprite.js",
     "build:css": "node scripts/build-css.js",
