@@ -1,0 +1,3 @@
+[submodule "docs/reference/louh-semiotic-standard"]
+	path = docs/reference/louh-semiotic-standard
+	url = https://github.com/louh/semiotic-standard.git

@@ -75,6 +75,8 @@ The original `semiotic-standard` font is left as it was (Food & Dining only, U+E
 | U+E020–E023 | Cobb 020A–C (direction down/right/left) and 029A (organic storage) |
 | U+E0A0–E0AF | Food & Dining set (moved out of E001–E010, which the spec gives to Cobb 001–030) |
 
+The louh SVGs are a git submodule: after cloning, run `git submodule update --init`.
+
 Build: `npm run build:font:extended`. It needs Python with `fonttools` and `skia-pathops`
 (`pip install fonttools skia-pathops`).
 
