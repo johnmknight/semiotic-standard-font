@@ -66,7 +66,8 @@ npm run test:mono                   # Monochrome differentiation QA
 
 ## Extended Font (`semiotic-standard-extended`)
 
-A second font that holds Cobb's originals **and** the Food & Dining set: 51 glyphs.
+A second font that holds Cobb's originals, the Food & Dining set and the two
+Semiotic-inspired icon packs: 89 glyphs.
 The original `semiotic-standard` font is left as it was (Food & Dining only, U+E001–E010).
 
 | Range | Glyphs |
@@ -74,6 +75,7 @@ The original `semiotic-standard` font is left as it was (Food & Dining only, U+E
 | U+E000–E01E | Cobb 000–030 (codepoint = U+E000 + Cobb number; 000 is the blank plate) |
 | U+E020–E023 | Cobb 020A–C (direction down/right/left) and 029A (organic storage) |
 | U+E0A0–E0AF | Food & Dining set (moved out of E001–E010, which the spec gives to Cobb 001–030) |
+| U+E0B0–E0D5 | Icon packs v1 (18) + v2 (20), framed; clashing names get `-alt` (`ss-airlock-alt`, `ss-coffee-alt`, `ss-laser-alt`, `ss-direction-*-alt`) |
 
 The louh SVGs are a git submodule: after cloning, run `git submodule update --init`.
 
@@ -83,7 +85,10 @@ Build: `npm run build:font:extended`. It needs Python with `fonttools` and `skia
 1. `scripts/build_base_mono.py` turns the colored louh/semiotic-standard SVGs
    (`docs/reference/louh-semiotic-standard/`) into one-color glyphs in `svg/mono/base/`,
    plus `manifest.json` (name → codepoint). Per-icon color rules: see DECISIONS.md.
-2. `scripts/build-font-extended.js` builds `fonts/semiotic-standard-extended.{ttf,woff,woff2,eot,svg,json}`,
+2. `scripts/build_pack_mono.py` strokes the line-art packs
+   (`docs/reference/semiotic-icons-pack/v1`, `v2`, copied from `dev/icons`) into filled
+   outlines and sets each in a Cobb frame, in `svg/mono/pack/`, plus `manifest.json`.
+3. `scripts/build-font-extended.js` builds `fonts/semiotic-standard-extended.{ttf,woff,woff2,eot,svg,json}`,
    `css/semiotic-standard-extended.css`, and refreshes the data in `preview/extended.html`.
 
 ```html
@@ -127,6 +132,7 @@ semiotic-standard-font/
 ├── svg/
 │   ├── mono/          # Monochrome combined glyphs
 │   │   ├── base/      # Original 30 Cobb icons (+000, 020A-C, 029A), from build_base_mono.py
+│   │   ├── pack/      # Semiotic-inspired icon packs v1+v2, framed, from build_pack_mono.py
 │   │   └── extended/  # Additional franchise + custom icons
 │   ├── frames/        # Duotone frame layers
 │   ├── symbols/       # Duotone symbol layers
@@ -147,6 +153,7 @@ semiotic-standard-font/
 - **Ron Cobb** (1937–2020) — Original Semiotic Standard design (1978)
 - **Brandon Gamm / The Noun Project** — Vector recreations
 - **louh/semiotic-standard** — SVG source files (CC BY 4.0)
+- **Semiotic-inspired icon packs v1/v2** — John M. Knight with ChatGPT assist (CC BY 4.0)
 - **Jon McKellan / Creative Assembly** — Alien: Isolation extended icons (reference)
 - **Boris Tovmasyan** — Design analysis and grid documentation
 

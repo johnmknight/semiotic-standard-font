@@ -1,0 +1,154 @@
+{
+  "ss-airlock-alt": {
+    "codepoint": 57520,
+    "source": "v1/airlock.svg"
+  },
+  "ss-atmosphere": {
+    "codepoint": 57521,
+    "source": "v1/atmosphere.svg"
+  },
+  "ss-comms": {
+    "codepoint": 57522,
+    "source": "v1/comms.svg"
+  },
+  "ss-coolant": {
+    "codepoint": 57523,
+    "source": "v1/coolant.svg"
+  },
+  "ss-docking": {
+    "codepoint": 57524,
+    "source": "v1/docking.svg"
+  },
+  "ss-electrical": {
+    "codepoint": 57525,
+    "source": "v1/electrical.svg"
+  },
+  "ss-eva": {
+    "codepoint": 57526,
+    "source": "v1/eva.svg"
+  },
+  "ss-fire": {
+    "codepoint": 57527,
+    "source": "v1/fire.svg"
+  },
+  "ss-food": {
+    "codepoint": 57528,
+    "source": "v1/food.svg"
+  },
+  "ss-hazard": {
+    "codepoint": 57529,
+    "source": "v1/hazard.svg"
+  },
+  "ss-ladder": {
+    "codepoint": 57530,
+    "source": "v1/ladder.svg"
+  },
+  "ss-medbay": {
+    "codepoint": 57531,
+    "source": "v1/medbay.svg"
+  },
+  "ss-no-gravity": {
+    "codepoint": 57532,
+    "source": "v1/no_gravity.svg"
+  },
+  "ss-oxygen": {
+    "codepoint": 57533,
+    "source": "v1/oxygen.svg"
+  },
+  "ss-reactor": {
+    "codepoint": 57534,
+    "source": "v1/reactor.svg"
+  },
+  "ss-stairs": {
+    "codepoint": 57535,
+    "source": "v1/stairs.svg"
+  },
+  "ss-waste": {
+    "codepoint": 57536,
+    "source": "v1/waste.svg"
+  },
+  "ss-water": {
+    "codepoint": 57537,
+    "source": "v1/water.svg"
+  },
+  "ss-biohazard": {
+    "codepoint": 57538,
+    "source": "v2/biohazard.svg"
+  },
+  "ss-cargo": {
+    "codepoint": 57539,
+    "source": "v2/cargo.svg"
+  },
+  "ss-coffee-alt": {
+    "codepoint": 57540,
+    "source": "v2/coffee.svg"
+  },
+  "ss-crew-quarters": {
+    "codepoint": 57541,
+    "source": "v2/crew_quarters.svg"
+  },
+  "ss-cryogenics": {
+    "codepoint": 57542,
+    "source": "v2/cryogenics.svg"
+  },
+  "ss-direction-down-alt": {
+    "codepoint": 57543,
+    "source": "v2/direction_down.svg"
+  },
+  "ss-direction-left-alt": {
+    "codepoint": 57544,
+    "source": "v2/direction_left.svg"
+  },
+  "ss-direction-right-alt": {
+    "codepoint": 57545,
+    "source": "v2/direction_right.svg"
+  },
+  "ss-direction-up-alt": {
+    "codepoint": 57546,
+    "source": "v2/direction_up.svg"
+  },
+  "ss-engineering": {
+    "codepoint": 57547,
+    "source": "v2/engineering.svg"
+  },
+  "ss-explosive": {
+    "codepoint": 57548,
+    "source": "v2/explosive.svg"
+  },
+  "ss-flammable": {
+    "codepoint": 57549,
+    "source": "v2/flammable.svg"
+  },
+  "ss-fuel": {
+    "codepoint": 57550,
+    "source": "v2/fuel.svg"
+  },
+  "ss-gravity": {
+    "codepoint": 57551,
+    "source": "v2/gravity.svg"
+  },
+  "ss-high-voltage": {
+    "codepoint": 57552,
+    "source": "v2/high_voltage.svg"
+  },
+  "ss-laser-alt": {
+    "codepoint": 57553,
+    "source": "v2/laser.svg"
+  },
+  "ss-power": {
+    "codepoint": 57554,
+    "source": "v2/power.svg"
+  },
+  "ss-radiation": {
+    "codepoint": 57555,
+    "source": "v2/radiation.svg"
+  },
+  "ss-reception": {
+    "codepoint": 57556,
+    "source": "v2/reception.svg"
+  },
+  "ss-toxic-gas": {
+    "codepoint": 57557,
+    "source": "v2/toxic_gas.svg"
+  }
+}

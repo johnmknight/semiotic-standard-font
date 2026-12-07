@@ -9,7 +9,7 @@
     "build:svg": "svgo -f svg/mono -o svg/mono --config svgo.config.js",
     "build:font": "node scripts/build-font.js",
     "build:base": "python scripts/build_base_mono.py",
-    "build:font:extended": "python scripts/build_base_mono.py && node scripts/build-font-extended.js",
+    "build:font:extended": "python scripts/build_base_mono.py && python scripts/build_pack_mono.py && node scripts/build-font-extended.js",
     "build:duotone": "node scripts/build-duotone.js",
     "build:sprite": "node scripts/build-sprite.js",
     "build:css": "node scripts/build-css.js",

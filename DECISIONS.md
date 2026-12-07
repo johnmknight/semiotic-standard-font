@@ -167,3 +167,19 @@ Food & Dining glyphs. The original `semiotic-standard` font is unchanged.**
   no step6-style winding pass is needed for this set.
 - **Aspect:** Cobb glyphs keep the source frame proportions (900×950), so they are a little
   narrower than the square Food & Dining glyphs.
+
+## Extended Font: Icon Packs Added (Decided Dec 2026)
+
+**The 38 icons from the two Semiotic-inspired packs (`dev/icons`, v1 18 + v2 20) are in
+`semiotic-standard-extended` at U+E0B0–E0D5.**
+
+- **Sources copied in** to `docs/reference/semiotic-icons-pack/{v1,v2}` (SVGs + README), so
+  the build does not depend on the `dev/icons` folder, which is not under git.
+- **Strokes → outlines:** the packs are stroked line art (width 8, square caps, miter
+  joins). skia-pathops `Path.stroke` turns each shape into a filled outline; strokes on
+  transformed shapes are made in local space so the width follows the transform.
+- **Framed:** per the glyph-composition rule above, each icon is set in the same Cobb
+  frame as the base glyphs, the 100-unit art scaled 6.4× and centred in the frame interior.
+  The strokes stay at the source weight (≈51u), lighter than Cobb's own symbols.
+- **Names:** pack names with hyphens. Seven clash with Cobb glyphs and get `-alt`:
+  airlock, coffee, laser, direction-up/down/left/right.

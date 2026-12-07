@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter">
+
+    <line x1="50" y1="16" x2="50" y2="84"/>
+    <line x1="22" y1="30" x2="78" y2="70"/>
+    <line x1="78" y1="30" x2="22" y2="70"/>
+    <line x1="30" y1="22" x2="70" y2="78"/>
+    <line x1="70" y1="22" x2="30" y2="78"/>
+
+  </g>
+</svg>

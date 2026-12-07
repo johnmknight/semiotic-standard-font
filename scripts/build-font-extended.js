@@ -1,14 +1,17 @@
 /**
  * build-font-extended.js
  * Builds "semiotic-standard-extended": the Cobb originals (svg/mono/base,
- * made by scripts/build_base_mono.py) plus the Food & Dining set
- * (svg/mono/extended), at the codepoints in docs/WEBFONT-SPEC.md.
+ * made by scripts/build_base_mono.py), the Food & Dining set
+ * (svg/mono/extended) and the two Semiotic-inspired icon packs
+ * (svg/mono/pack, made by scripts/build_pack_mono.py), at the codepoints in
+ * docs/WEBFONT-SPEC.md.
  *
  *   U+E000-E01E  Cobb 000-030           (codepoint = U+E000 + Cobb number)
  *   U+E020-E023  Cobb 020A-C, 029A      (direction variants and combined)
  *   U+E0A0-E0AF  Food & Dining set      (reserved-for-expansion range; E030-E09F
  *                                        stay free for the Isolation, hexagonal
  *                                        and ArtemisOps sets)
+ *   U+E0B0-E0D5  Icon packs v1 + v2     (same reserved range)
  *
  * The original font (fonts/semiotic-standard.*, built by build-font-direct.js)
  * is left untouched; it keeps the Food & Dining set at U+E001-E010.
@@ -25,6 +28,7 @@ const path              = require('path');
 const ROOT      = path.resolve(__dirname, '..');
 const BASE_DIR  = path.join(ROOT, 'svg/mono/base');
 const EXT_DIR   = path.join(ROOT, 'svg/mono/extended');
+const PACK_DIR  = path.join(ROOT, 'svg/mono/pack');
 const FONTS_DIR = path.join(ROOT, 'fonts');
 const CSS_DIR   = path.join(ROOT, 'css');
 const FONT_NAME = 'semiotic-standard-extended';
@@ -36,6 +40,11 @@ const glyphs = [];
 const manifest = JSON.parse(fs.readFileSync(path.join(BASE_DIR, 'manifest.json'), 'utf8'));
 for (const [name, info] of Object.entries(manifest)) {
     glyphs.push({ name, file: path.join(BASE_DIR, `${name}.svg`), codePoint: info.codepoint });
+}
+
+const packManifest = JSON.parse(fs.readFileSync(path.join(PACK_DIR, 'manifest.json'), 'utf8'));
+for (const [name, info] of Object.entries(packManifest)) {
+    glyphs.push({ name, file: path.join(PACK_DIR, `${name}.svg`), codePoint: info.codepoint });
 }
 
 fs.readdirSync(EXT_DIR)
@@ -121,7 +130,8 @@ fontStream.on('finish', () => {
     const specPath = path.join(ROOT, 'preview/extended.html');
     if (fs.existsSync(specPath)) {
         const sources = {};
-        for (const [name, info] of Object.entries(manifest)) sources[name] = info.source;
+        for (const [name, info] of Object.entries(manifest)) sources[name] = 'louh-semiotic-standard/' + info.source.replace(/\.svg$/, '.png');
+        for (const [name, info] of Object.entries(packManifest)) sources[name] = 'semiotic-icons-pack/' + info.source;
         const html = fs.readFileSync(specPath, 'utf8')
             .replace(/const MAP = .*;/, `const MAP = ${JSON.stringify(map)};`)
             .replace(/const SOURCES = .*;/, `const SOURCES = ${JSON.stringify(sources)};`);
