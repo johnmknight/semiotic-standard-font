@@ -1,7 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
-  <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter">
-
-    <polyline points="50,84 20,54 36,54 36,16 64,16 64,54 80,54 50,84"/>
-
-  </g>
+  <path fill="currentColor" d="M88.66 55.34 50 94 11.34 55.34 22.66 44.03 42 63.37V6H58V63.37L77.34 44.03Z"/>
 </svg>

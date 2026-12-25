@@ -1,7 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
-  <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter">
-
-    <path d="M50 16c-8 14-22 26-22 40 0 12 10 22 22 22s22-10 22-22c0-14-14-26-22-40z"/>
-
-  </g>
+  <path fill="currentColor" d="M6 30H18V36H36V19H25C23.34 19 22 17.66 22 16V11C22 9.34 23.34 8 25 8H57C58.66 8 60 9.34 60 11V16C60 17.66 58.66 19 57 19H46V36H64C78 36 86 44 86 58V64H66V60C66 57 64 56 61 56H18V62H6ZM84.5 85.5C84.5 90.19 80.69 94 76 94C71.31 94 67.5 90.19 67.5 85.5C67.5 83.85 67.97 82.31 68.79 81L76 69L83.21 81C84.03 82.31 84.5 83.85 84.5 85.5Z"/>
 </svg>

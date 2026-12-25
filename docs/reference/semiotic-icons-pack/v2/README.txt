@@ -1,3 +1,3 @@
 Semiotic-Inspired Icon Set V2 — Additional 20 SVGs
 Use at /local/icons/semiotic_v2/*.svg
-Style: currentColor strokes, width=8.
+Style: currentColor, solid silhouettes. Drawn by scripts/draw_packs.py.

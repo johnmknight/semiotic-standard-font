@@ -68,7 +68,7 @@ npm run test:mono                   # Monochrome differentiation QA
 
 A second font that holds Cobb's originals, the Food & Dining set and the two
 Semiotic-inspired icon packs: 89 glyphs.
-The original `semiotic-standard` font is left as it was (Food & Dining only, U+E001–E010).
+The original `semiotic-standard` font holds Food & Dining only, at U+E001–E010.
 
 | Range | Glyphs |
 |-------|--------|
@@ -85,9 +85,10 @@ Build: `npm run build:font:extended`. It needs Python with `fonttools` and `skia
 1. `scripts/build_base_mono.py` turns the colored louh/semiotic-standard SVGs
    (`docs/reference/louh-semiotic-standard/`) into one-color glyphs in `svg/mono/base/`,
    plus `manifest.json` (name → codepoint). Per-icon color rules: see DECISIONS.md.
-2. `scripts/build_pack_mono.py` strokes the line-art packs
-   (`docs/reference/semiotic-icons-pack/v1`, `v2`, copied from `dev/icons`) into filled
-   outlines and sets each in a Cobb frame, in `svg/mono/pack/`, plus `manifest.json`.
+2. `scripts/build_pack_mono.py` sets the solid symbols of the two icon packs
+   (`docs/reference/semiotic-icons-pack/v1`, `v2`) in a Cobb frame, in `svg/mono/pack/`,
+   plus `manifest.json`. The symbols themselves are drawn by `scripts/draw_packs.py`
+   (`npm run draw:packs`): change a symbol there, not in the SVGs.
 3. `scripts/build-font-extended.js` builds `fonts/semiotic-standard-extended.{ttf,woff,woff2,eot,svg,json}`,
    `css/semiotic-standard-extended.css`, and refreshes the data in `preview/extended.html`.
 
@@ -96,9 +97,23 @@ Build: `npm run build:font:extended`. It needs Python with `fonttools` and `skia
 <i class="ss-airlock"></i> <i class="ss-coffee"></i> <i class="ss-grain"></i>
 ```
 
+![Icon packs 1 and 2, before and after the redraw](docs/images/icon-packs-before-after.png)
+
 Specimen: `preview/extended.html` (serve the repo root over HTTP; `file://` blocks the font).
 
-## Bitmap-to-SVG Pipeline (Food & Dining category)
+## Food & Dining Glyphs
+
+![Food & Dining icons, before and after the redraw](docs/images/food-dining-before-after.png)
+
+`scripts/draw_food.py` (`npm run draw:food`) draws the 16 glyphs in `svg/mono/extended/`, with
+the same rules and Cobb frame as the icon packs. Both fonts use them. Change a glyph in the
+script, not in the SVG. It needs `fonttools` and `skia-pathops`.
+
+## Bitmap-to-SVG Pipeline (retired)
+
+> The first Food & Dining glyphs were traced from bitmaps with the steps below. The redraw above
+> replaced them. Do not run steps 3 and 4: they overwrite the drawn glyphs in
+> `svg/mono/extended/`.
 
 Source icons are hand-drawn PNGs embedded in SVG wrappers in `from john/`. The full
 pipeline converts them to font-ready vector glyphs:

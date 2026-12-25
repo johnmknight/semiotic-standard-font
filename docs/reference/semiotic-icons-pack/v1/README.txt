@@ -1,7 +1,8 @@
 Semiotic-Inspired Icon Set (Original SVGs)
 =========================================
 This is an original, Semiotic-Standard-inspired pictogram set for your UI projects.
-- Style: single-color (uses currentColor), thick strokes, geometric forms.
+- Style: single-color (uses currentColor), solid silhouettes, geometric forms.
+- Drawn by scripts/draw_packs.py (December 2026 redraw); do not edit the SVGs by hand.
 - Files: 18 SVGs under /semiotic_icons
 - License: CC BY 4.0 (credit: John M. Knight + ChatGPT assist).
 
@@ -28,4 +29,4 @@ Option B (picture entity):
   image: /local/icons/semiotic/airlock.svg
 
 Coloring tips:
-- Because SVGs use currentColor strokes, you can color them via CSS filters or inline style (for picture-entity use a tinted PNG or wrap in HTML card).
+- Because SVGs use currentColor, you can color them via CSS filters or inline style (for picture-entity use a tinted PNG or wrap in HTML card).

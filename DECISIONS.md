@@ -175,11 +175,65 @@ Food & Dining glyphs. The original `semiotic-standard` font is unchanged.**
 
 - **Sources copied in** to `docs/reference/semiotic-icons-pack/{v1,v2}` (SVGs + README), so
   the build does not depend on the `dev/icons` folder, which is not under git.
-- **Strokes → outlines:** the packs are stroked line art (width 8, square caps, miter
+- **Strokes → outlines** (superseded by the redraw below): the packs are stroked line art (width 8, square caps, miter
   joins). skia-pathops `Path.stroke` turns each shape into a filled outline; strokes on
   transformed shapes are made in local space so the width follows the transform.
 - **Framed:** per the glyph-composition rule above, each icon is set in the same Cobb
-  frame as the base glyphs, the 100-unit art scaled 6.4× and centred in the frame interior.
-  The strokes stay at the source weight (≈51u), lighter than Cobb's own symbols.
+  frame as the base glyphs, the 100-unit art scaled and centred in the frame interior.
 - **Names:** pack names with hyphens. Seven clash with Cobb glyphs and get `-alt`:
   airlock, coffee, laser, direction-up/down/left/right.
+
+## Icon Packs Redrawn as Solid Symbols (Decided Dec 2026)
+
+**All 38 pack icons were redrawn in the manner of the AIGA / U.S. DOT Symbol Signs
+(1974, 1979) and the National Park Service map symbols. Names, class names and
+codepoints are unchanged.**
+
+The first versions were thin outline drawings. Many could not be read without their label,
+and they looked weak beside Cobb's solid shapes in the same frame.
+
+- **Source of truth:** `scripts/draw_packs.py`. It writes the pack SVGs, so edit the script
+  and not the SVGs. The first versions remain in git history.
+- **Drawing rules:** solid silhouettes, one idea per sign, three line weights (12, 10, 7 on
+  a 100-unit field), details cut out of the mass, 45° and 30/60° angles, and one standing
+  human figure. The rules are listed at the top of the script.
+- **Own drawings:** the shapes are drawn from scratch and not copied from either set. Two are exceptions: the
+  high voltage arrow and the toxic gas skull follow official symbols (see below).
+- **Changed ideas**, where the old picture did not say its name: airlock is a hatch with a
+  handwheel, atmosphere is moving air, comms is a handset, docking is a probe and port,
+  oxygen is "O₂", water is a tap (a plain drop is already `ss-potable-water`), explosive is
+  a bursting casing, toxic gas is a skull and crossbones.
+- **Size in the frame:** the art is scaled 6.8× (was 6.4×), which leaves the 50-unit gap Cobb
+  keeps between frame and symbol. Park Service symbols fill their plate, and the smaller
+  setting lost detail at 16px.
+- **Hazards follow OSHA HazCom / GHS conventions** where one exists: explosive bursts instead
+  of carrying a lit fuse, and toxic gas is a skull and crossbones, filled in from the outline of the GHS symbol. A gas mask was rejected
+  because it tells people to wear one. These icons are not compliant chemical labels: those
+  need a black symbol on white in a red diamond frame (29 CFR 1910.1200, Appendix C).
+- **Published standards set the idea where one exists:** high voltage is the zigzag arrow of
+  ISO 7010 W012 / IEC 60417-5036, in that symbol's own outline (`ss-electrical` keeps the
+  plain bolt), flammable is a flame
+  on a line (W021), and the radiation trefoil uses the standard 1 : 1.5 : 5 radii. The
+  drawings are ours and are not certified safety signs.
+- **Warning triangles** are kept for hazard, flammable and high voltage only.
+- **Gravity pair:** `ss-gravity` and `ss-no-gravity` share one layout; the arrow reverses and
+  the figure leaves the floor. A free-floating figure was rejected because it looked like
+  the running man on exit signs.
+
+## Food & Dining Redrawn (Decided Dec 2026)
+
+**The 16 traced Food & Dining glyphs were redrawn with the icon pack rules. Names, class names
+and codepoints are unchanged in both fonts.**
+
+Tracing from small bitmaps left straight facets where curves should be, and the square outer
+frame did not match the rounded Cobb frame of the other glyphs.
+
+- **Source of truth:** `scripts/draw_food.py`. This supersedes the tracer, crop, frame, double
+  border, winding and pipeline decisions above, which stay as a record. The hand-drawn originals
+  in `from john/` are untouched.
+- **Frame:** the same 900×950 rounded frame as every other glyph, so these are now slightly
+  narrower than before (advance 947 instead of 1000).
+- **Changed ideas:** allergen warning shows a peanut, because the exclamation mark was the same
+  sign as `ss-hazard`; contaminated is an apple with the GHS skull; fresh produce is an apple;
+  food heating is a pot on flames; organic waste is the `ss-waste` bin with a leaf; the two
+  rations are one pouch, marked with cutlery or a cross.

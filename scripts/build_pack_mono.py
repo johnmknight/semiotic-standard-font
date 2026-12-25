@@ -1,7 +1,7 @@
 """
 build_pack_mono.py
-Turn the two Semiotic-inspired icon packs (stroked line art, CC BY 4.0,
-John M. Knight) into framed, filled glyph SVGs for the extended font.
+Turn the two icon packs (CC BY 4.0, John M. Knight; redrawn as solid symbols by
+scripts/draw_packs.py) into framed, filled glyph SVGs for the extended font.
 
 Source: docs/reference/semiotic-icons-pack/v1/*.svg  (18 icons)
         docs/reference/semiotic-icons-pack/v2/*.svg  (20 icons)
@@ -10,9 +10,9 @@ Output: svg/mono/pack/ss-{slug}.svg   (one nonzero-winding compound path)
 
 Steps per icon:
   1. Read every shape (line, polyline, polygon, rect with rx, circle, path)
-     with its transform, and stroke it the way the SVG asks
-     (width 8, square caps, miter joins) using skia-pathops.
-  2. Union the strokes into one filled outline.
+     with its transform. Fills are used as they are; anything stroked is
+     outlined the way the SVG asks, using skia-pathops.
+  2. Union the pieces into one filled outline.
   3. Scale the 100x100 art into the interior of a Cobb frame. DECISIONS.md
      requires every font glyph to carry the Cobb border; the frame is the
      same ring as the base glyphs (Cobb 001 geometry, 900x950).
@@ -43,8 +43,9 @@ START_CP = 0xE0B0
 VIEWBOX = (50, 50, 900, 950)
 FRAME_OUTER = (50, 50, 950, 1000, 100)   # x0, y0, x1, y1, corner radius
 FRAME_INNER = (150, 150, 850, 900, 50)
-# 100-unit art -> frame interior: 6.4x, centred in the 700x750 interior.
-ART_SCALE = 6.4
+# 100-unit art -> frame interior, centred in the 700x750 interior. The art spans
+# 6..94, so 6.8x leaves the 50-unit gap Cobb keeps between frame and symbol.
+ART_SCALE = 6.8
 ART_DX = 150 + (700 - 100 * ART_SCALE) / 2
 ART_DY = 150 + (750 - 100 * ART_SCALE) / 2
 
